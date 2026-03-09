@@ -1,0 +1,33 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+double myPow(double x, int n) {
+    long long power = n;
+    if (power < 0) {
+        x = 1 / x;
+        power = -power;
+    }
+
+    double ans = 1;
+    while (power > 0) {
+        if (power % 2 == 1)
+            ans *= x;
+
+        x *= x;
+        power /= 2;
+    }
+
+    return ans;
+}
+
+int main() {
+    double x;
+    int n;
+    cin >> x >> n;
+
+    double result = myPow(x, n);
+
+    cout << "Result: " << result << endl;
+
+    return 0;
+}
